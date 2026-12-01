@@ -120,7 +120,9 @@ var REFRESH='<svg viewBox="0 0 24 24" width="18" height="18"><path d="M19.5 12a7
 function reelsLeave(){if(R.io){R.io.disconnect();R.io=null}if(R.near){R.near.disconnect();R.near=null}
   if(R.box){$$('video',R.box).forEach(function(v){try{v.pause();v.removeAttribute('src');v.load()}catch(e){}})}
   R.box=null;document.body.classList.remove('in-reels');window.removeEventListener('resize',fit)}
-function fit(){if(!R.box)return;var tb=$('#topbar'),nv=$('#bottomnav');var top=tb?tb.getBoundingClientRect().bottom:0,bot=nv?nv.getBoundingClientRect().height:0;
+function fit(){if(!R.box)return;var tb=$('#topbar'),nv=$('#bottomnav');var top=tb?tb.getBoundingClientRect().bottom:0;
+  var side=window.matchMedia('(min-width:1200px)').matches;
+  var bot=(!side&&nv)?nv.getBoundingClientRect().height:0;
   R.box.style.top=Math.max(0,top)+'px';R.box.style.bottom=bot+'px';var bar=$('#reelBar');if(bar)bar.style.top=(Math.max(0,top)+8)+'px';var pl=$('#reelPull');if(pl)pl.style.top=(Math.max(0,top)+6)+'px';
   var rr=$('#reelResume');if(rr)rr.style.top=(Math.max(0,top)+52)+'px'}
 function refreshReels(){R.order=shuffled(M.reels.length);if(R.v)reels(R.v);if(R.box)R.box.scrollTop=0;toast(R.filter==='liked'?'สุ่มลำดับรีลที่ชอบใหม่แล้ว':'สุ่มลำดับรีลใหม่แล้ว')}
